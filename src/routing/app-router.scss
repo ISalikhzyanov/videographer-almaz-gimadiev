@@ -1,0 +1,111 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgb(18 18 16 / 82%);
+  border-bottom: 1px solid rgb(255 255 255 / 7%);
+  backdrop-filter: blur(18px);
+
+  &__inner {
+    display: flex;
+    min-height: 82px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+  }
+
+  &__brand {
+    display: flex;
+    flex-direction: column;
+    color: #f4efe6;
+    line-height: 1.15;
+    text-decoration: none;
+  }
+
+  &__name {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+
+  &__role {
+    margin-top: 5px;
+    color: #a49b8e;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.19em;
+    text-transform: uppercase;
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__link {
+    padding: 9px 15px;
+    color: #bdb5aa;
+    font-size: 0.88rem;
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
+
+    &:hover {
+      color: #fff;
+      background: rgb(255 255 255 / 5%);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #d5b688;
+      outline-offset: 3px;
+    }
+
+    &_active {
+      color: #f4efe6;
+      background: rgb(201 165 116 / 10%);
+      border-color: rgb(201 165 116 / 28%);
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    &__inner {
+      min-height: 0;
+      padding-top: 13px;
+      padding-bottom: 10px;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    &__brand {
+      width: 100%;
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    &__name {
+      font-size: 1.1rem;
+    }
+
+    &__role {
+      margin: 0;
+      font-size: 0.58rem;
+    }
+
+    &__nav {
+      width: 100%;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    &__link {
+      padding: 7px 12px;
+      font-size: 0.8rem;
+    }
+  }
+}

@@ -5,7 +5,7 @@ import AppRouter from "./routing/AppRouter.tsx";
 import './App.css'
 
 createRoot(document.getElementById('root')!).render(
-  <BrowserRouter basename='videographer-almaz-gimadiev'>
+  <BrowserRouter basename={import.meta.env.BASE_URL}>
     <AppRouter />
   </BrowserRouter>,
 )

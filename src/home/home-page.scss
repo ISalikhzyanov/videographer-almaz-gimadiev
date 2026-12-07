@@ -1,29 +1,226 @@
 .home-page {
-  &__image {
-    object-fit: contain;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    position: absolute;
+    top: -240px;
+    left: -260px;
+    width: 620px;
+    height: 620px;
+    background: radial-gradient(circle, rgb(166 124 75 / 12%), transparent 68%);
+    content: '';
+    pointer-events: none;
   }
 
-  &__logo {
-    font-size: 3rem;
-    font-style: italic;
-    font-weight: 800;
+  &__inner {
+    position: relative;
+    display: grid;
+    min-height: calc(100svh - 82px);
+    padding-top: 46px;
+    padding-bottom: 46px;
+    align-items: center;
+    grid-template-columns: minmax(0, 1.12fr) minmax(340px, 0.78fr);
+    gap: clamp(42px, 7vw, 94px);
   }
 
-  &__description-container {
+  &__content {
+    position: relative;
+    z-index: 1;
+  }
+
+  h1 {
+    max-width: 740px;
+    margin: 20px 0 26px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(3.2rem, 6.4vw, 6.25rem);
+    font-weight: 400;
+    line-height: 0.99;
+    letter-spacing: -0.055em;
+  }
+
+  &__description {
+    max-width: 610px;
+    margin: 0;
+    color: #b9b2a8;
+    font-size: clamp(1rem, 1.4vw, 1.13rem);
+    line-height: 1.8;
+  }
+
+  &__actions {
     display: flex;
-    width: 100%;
-    flex-direction: column;
-    word-break: break-word;
+    margin-top: 36px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
 
-    &.header {
-      font-size: 5rem;
-      font-style: italic;
-      font-weight: bold;
+  &__note {
+    display: flex;
+    margin: 34px 0 0;
+    align-items: center;
+    gap: 12px;
+    color: #8f887e;
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+
+    span {
+      width: 30px;
+      height: 1px;
+      background: #9e8058;
+    }
+  }
+
+  &__visual {
+    position: relative;
+
+    &::before {
+      position: absolute;
+      top: -16px;
+      right: -16px;
+      width: 70%;
+      height: 45%;
+      border-top: 1px solid rgb(201 165 116 / 45%);
+      border-right: 1px solid rgb(201 165 116 / 45%);
+      content: '';
+      pointer-events: none;
+    }
+  }
+
+  &__image-frame {
+    position: relative;
+    height: min(700px, calc(100svh - 160px));
+    min-height: 520px;
+    overflow: hidden;
+    background: #252522;
+    border-radius: 2px 2px 70px 2px;
+    box-shadow: 0 36px 90px rgb(0 0 0 / 32%);
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 48%, rgb(8 8 7 / 84%));
+      content: '';
     }
 
-    &.description {
-      font-size: 1rem;
-      font-weight: 500;
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 45% center;
+      filter: contrast(1.04);
+    }
+  }
+
+  &__caption {
+    position: absolute;
+    right: 32px;
+    bottom: 30px;
+    left: 32px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    span {
+      color: #c2baaf;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    strong {
+      color: #f5f0e8;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.65rem;
+      font-weight: 400;
+    }
+  }
+}
+
+@media (max-width: 960px) {
+  .home-page {
+    &__inner {
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 0.7fr);
+      gap: 36px;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 7vw, 4.5rem);
+    }
+
+    &__image-frame {
+      min-height: 480px;
+    }
+  }
+}
+
+@media (max-width: 760px) {
+  .home-page {
+    &__inner {
+      min-height: auto;
+      padding-top: 54px;
+      padding-bottom: 56px;
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+
+    h1 {
+      max-width: 600px;
+      font-size: clamp(3rem, 12vw, 4.6rem);
+    }
+
+    &__description {
+      max-width: 570px;
+    }
+
+    &__visual {
+      width: min(100%, 520px);
+      margin: 0 auto;
+    }
+
+    &__image-frame {
+      height: min(680px, 120vw);
+      min-height: 440px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .home-page {
+    &__inner {
+      padding-top: 42px;
+      gap: 38px;
+    }
+
+    h1 {
+      margin-top: 16px;
+      font-size: clamp(2.75rem, 13.5vw, 4rem);
+    }
+
+    &__actions {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    &__note {
+      align-items: flex-start;
+      line-height: 1.5;
+
+      span {
+        margin-top: 0.65em;
+        flex-shrink: 0;
+      }
+    }
+
+    &__image-frame {
+      min-height: 420px;
+      border-radius: 2px 2px 44px 2px;
+    }
+
+    &__caption {
+      right: 22px;
+      bottom: 22px;
+      left: 22px;
     }
   }
 }

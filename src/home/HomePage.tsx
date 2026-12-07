@@ -1,40 +1,47 @@
+import { Link } from 'react-router-dom'
 import homeImage from '../assets/home-page-image.png'
 import './home-page.scss'
-import {Link} from "react-router-dom";
 
 function HomePage() {
     return (
-        <div className='h-100 w-100 d-flex flex-row'>
-            <div className='d-flex flex-column flex-grow-1 px-3'>
-                <span className='home-page__logo'>AG</span>
-                <div className='home-page__description-container'>
-                    <h2 className='home-page__description-container header'>
-                        Меня зовут Алмаз Гимадиев
-                    </h2>
-                    <span className='home-page__description-container description'>
-                        рад приветствовать вас в своей группе! Занимаюсь профессиональной видеосъемкой уже 8 лет.
-                        Принимаю заказы на съемку свадеб, Love Story, семейных видео, частных постановочных и репортажных видеосъемок.
-                        В своем творчестве делаю акцент на неподдельных живых эмоциях, уникальности и неповторимости каждого события и
-                        всех его участников. Сохраняю для вас неповторимое... Чтобы спустя годы вы, ваши дети, родственники и друзья с
-                        улыбкой и умилением смотрели его снова и снова.
-                    </span>
-                </div>
-                <div className='d-flex flex-row gap-2'>
-                    <Link to='/portfolio'>
-                        <button type="button" className="btn btn-dark">Портфолио</button>
-                    </Link>
-                    <Link to='/contacts'>
-                        <button type="button" className="btn btn-outline-secondary">Контакты</button>
-                    </Link>
-
-
+        <main className="home-page">
+            <div className="home-page__inner page-shell">
+                <section className="home-page__content">
+                    <span className="eyebrow">Видеограф · свадьбы и события</span>
+                    <h1>Сохраняю эмоции, к которым хочется возвращаться</h1>
+                    <p className="home-page__description">
+                        Меня зовут Алмаз Гимадиев. Я снимаю свадьбы, никахи,
+                        семейные и репортажные истории — внимательно к людям,
+                        живым эмоциям и тем мгновениям, которые нельзя повторить.
+                    </p>
+                    <div className="home-page__actions">
+                        <Link className="button button_primary" to="/portfolio">
+                            Смотреть работы
+                            <svg viewBox="0 0 20 20" aria-hidden="true">
+                                <path d="M4 10h11M11 6l4 4-4 4" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
+                            </svg>
+                        </Link>
+                        <Link className="button button_secondary" to="/contacts">
+                            Обсудить съёмку
+                        </Link>
+                    </div>
+                    <p className="home-page__note">
+                        <span />
+                        Неподдельные чувства вместо постановочных улыбок
+                    </p>
+                </section>
+                <div className="home-page__visual">
+                    <div className="home-page__image-frame">
+                        <img src={homeImage} alt="Видеограф Алмаз Гимадиев" />
+                        <div className="home-page__caption">
+                            <span>За каждым кадром</span>
+                            <strong>настоящая история</strong>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div className='d-flex'>
-                <img className='home-page__image' src={homeImage} alt="home-image"/>
-            </div>
-        </div>
-    );
+        </main>
+    )
 }
 
-export default HomePage;
+export default HomePage
