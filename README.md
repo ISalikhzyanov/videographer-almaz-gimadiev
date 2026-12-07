@@ -1,50 +1,65 @@
-# React + TypeScript + Vite
+# Сайт видеографа Алмаза Гимадиева
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Статический сайт на React, TypeScript и Vite. Видео воспроизводятся через официальный плеер VK Видео. Сервер, база данных, API-ключи и секреты не требуются.
 
-Currently, two official plugins are available:
+## Запуск
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
-
-- Configure the top-level `parserOptions` property like this:
-
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```bash
+npm ci
+npm run dev
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+Проверки перед публикацией:
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
-
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
+```bash
+npm run lint
+npm run build
 ```
+
+## Как добавить видео
+
+Все работы хранятся в файле `public/videos.json`.
+
+1. Откройте нужное видео в VK.
+2. Нажмите **«Поделиться» → «Экспортировать»** или выберите **«Копировать код для встраивания»**.
+3. Из полученного кода скопируйте только адрес из атрибута `src`. Он должен начинаться примерно так: `https://vk.com/video_ext.php?...` или `https://vk.ru/video_ext.php?...`.
+4. Добавьте запись в массив `videos` и сохраните файл.
+5. Отправьте изменения в ветку `main` — GitHub Actions соберёт и опубликует сайт.
+
+Пример файла:
+
+```json
+{
+  "albums": [
+    {
+      "id": "weddings",
+      "title": "Свадьбы и никахи"
+    }
+  ],
+  "videos": [
+    {
+      "id": "wedding-1",
+      "title": "Свадебная история",
+      "duration": 260,
+      "previewImage": "posters/wedding-1.jpg",
+      "player": "https://vk.com/video_ext.php?oid=...&id=...&hash=...",
+      "albumIds": ["weddings"]
+    }
+  ]
+}
+```
+
+Поля видео:
+
+- `id` — любой уникальный идентификатор записи;
+- `title` — название карточки;
+- `player` — полный адрес из кода встраивания. Не используйте обычную ссылку на страницу видео и не удаляйте параметр `hash`, если он присутствует;
+- `duration` — длительность в секундах. Если она неизвестна, укажите `0`, и она не будет отображаться;
+- `previewImage` — адрес обложки или `null`. Для локального файла поместите изображение в `public/posters` и укажите путь `posters/имя-файла.jpg`. При `null` появится аккуратная заглушка;
+- `albumIds` — список идентификаторов альбомов. Для видео без альбома укажите `[]`: оно появится только в фильтре «Все работы».
+
+Альбомы необязательны. Если массив `albums` пуст, галерея показывается без фильтров. Не нужно удалять существующие записи — добавляйте новую запись через запятую после предыдущей.
+
+## Публикация
+
+Workflow находится в `.github/workflows/deploy.yml` и запускается при push в `main` или вручную через вкладку Actions. В настройках GitHub Pages нужно выбрать источник **GitHub Actions**.

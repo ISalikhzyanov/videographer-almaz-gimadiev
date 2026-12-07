@@ -1,5 +1,54 @@
 {
-  "updatedAt": null,
-  "albums": [],
-  "videos": []
+  "albums": [
+    {
+      "id": "weddings",
+      "title": "Свадьбы и никахи"
+    },
+    {
+      "id": "music-videos",
+      "title": "Музыкальные клипы"
+    }
+  ],
+  "videos": [
+    {
+      "id": "16307442_456239419",
+      "title": "Свадебный клип Степан & Анастасия",
+      "duration": 244,
+      "previewImage": "https://iv.okcdn.ru/getVideoPreview?id=8399329889010&idx=5&type=39&tkn=p81MHr24RtIO_R-2pxO0q1tCit8&fn=vid_x",
+      "player": "https://vk.ru/video_ext.php?oid=16307442&id=456239419&hash=ef995d69054bdd52",
+      "albumIds": ["weddings"]
+    },
+    {
+      "id": "16307442_456239418",
+      "title": "Булат Лейсан — клип",
+      "duration": 351,
+      "previewImage": null,
+      "player": "https://vk.ru/video_ext.php?oid=16307442&id=456239418&hash=3dea14cc331ae303",
+      "albumIds": ["music-videos"]
+    },
+    {
+      "id": "16307442_456239412",
+      "title": "Свадебный ролик",
+      "duration": 44,
+      "previewImage": null,
+      "player": "https://vk.ru/video_ext.php?oid=16307442&id=456239412&hash=4da3fc26e6d5fe1c",
+      "albumIds": ["weddings"]
+    },
+    {
+      "id": "16307442_456239411",
+      "title": "Ильмир Карина",
+      "duration": 260,
+      "previewImage": "https://iv.okcdn.ru/getVideoPreview?id=6512729459442&idx=3&type=39&tkn=ToPRwqTGkkq6lw3FzkpWmLX0CIM&fn=vid_x",
+      "player": "https://vk.ru/video_ext.php?oid=16307442&id=456239411&hash=79c7257ab0f5f115",
+      "albumIds": ["weddings"]
+    },
+    {
+      "id": "16307442_456239402",
+      "title": "Свадьба 2023",
+      "duration": 208,
+      "previewImage": "https://iv.okcdn.ru/getVideoPreview?id=5810457873138&idx=13&type=39&tkn=wHFn2WqKGKSUWA-bwgxb1MM1ZT4&fn=vid_x",
+      "player": "https://vk.ru/video_ext.php?oid=16307442&id=456239402&hash=d573085eca26493c",
+      "albumIds": ["weddings"]
+    }
+  ]
 }
