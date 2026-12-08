@@ -1,9 +1,10 @@
-import contactsImage from '../assets/contacts-page-image.png'
+import contactsImage from '../assets/contacts-page-image.jpg'
 import './contacts.scss'
 
 const socialLinks = [
     { name: 'Телеграм', action: 'Написать', url: 'https://t.me/almazvideo' },
     { name: 'Ватсап', action: 'Написать', url: 'https://wa.me/79377778796' },
+    { name: 'MAX', action: 'Открыть', url: 'https://max.ru' },
     { name: 'ВКонтакте', action: 'Открыть', url: 'https://vk.com/almazgim' },
     { name: 'Инстаграм', action: 'Открыть', url: 'https://www.instagram.com/almazgimadiev?igsh=MXdjNTc0ejVyb252eA==' },
 ]
@@ -16,19 +17,19 @@ function Contacts() {
                     <span className="eyebrow">Контакты</span>
                     <h1>Давайте обсудим вашу съёмку</h1>
                     <p>
-                        Расскажите о событии, дате и своих пожеланиях.
-                        Напишите удобным способом — мы всё обсудим.
+                        Пришлите дату и продолжительность съёмки, тип события —
+                        и я отправлю актуальный прайс.
                     </p>
                     <div className="contacts__phone">
                         <span>Телефон для связи</span>
-                        <a href="tel:+79991553223">+7 (999) 155-32-23</a>
+                        <a href="tel:+79377778796">+7 (937) 777-87-96</a>
                     </div>
                 </div>
                 <div className="contacts__photo">
                     <div className="contacts__photo-frame">
-                        <img src={contactsImage} alt="Алмаз Гимадиев за видеокамерой" />
+                        <img src={contactsImage} alt="Видеограф Алмаз Гимадиев" />
                     </div>
-                    <span>Ваш видеограф Алмаз</span>
+                    <span>Сохраняю неповторимое</span>
                 </div>
                 <div className="contacts__links">
                     {socialLinks.map((link) => (

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import homeImage from '../assets/home-page-image.png'
+import homeImage from '../assets/home-page-image.jpg'
 import './home-page.scss'
 
 function HomePage() {
@@ -8,7 +8,7 @@ function HomePage() {
             <div className="home-page__inner page-shell">
                 <section className="home-page__content">
                     <span className="eyebrow">Видеограф · свадьбы и события</span>
-                    <h1>Сохраняю эмоции, к которым хочется возвращаться</h1>
+                    <h1>Сохраняю неповторимое</h1>
                     <p className="home-page__description">
                         Меня зовут Алмаз Гимадиев. Я снимаю свадьбы, никахи,
                         семейные и репортажные истории — внимательно к людям,
