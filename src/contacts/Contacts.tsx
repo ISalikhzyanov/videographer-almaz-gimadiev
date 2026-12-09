@@ -29,7 +29,7 @@ function Contacts() {
                     <div className="contacts__photo-frame">
                         <img src={contactsImage} alt="Видеограф Алмаз Гимадиев" />
                     </div>
-                    <span>Сохраняю неповторимое</span>
+                    <span>Сохраняя неповторимое</span>
                 </div>
                 <div className="contacts__links">
                     {socialLinks.map((link) => (

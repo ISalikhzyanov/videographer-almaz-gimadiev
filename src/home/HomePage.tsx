@@ -8,7 +8,7 @@ function HomePage() {
             <div className="home-page__inner page-shell">
                 <section className="home-page__content">
                     <span className="eyebrow">Видеограф · свадьбы и события</span>
-                    <h1>Сохраняю неповторимое</h1>
+                    <h1>Сохраняя неповторимое</h1>
                     <p className="home-page__description">
                         Меня зовут Алмаз Гимадиев. Я снимаю свадьбы, никахи,
                         семейные и репортажные истории — внимательно к людям,

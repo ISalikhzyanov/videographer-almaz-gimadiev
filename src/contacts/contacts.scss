@@ -36,10 +36,10 @@
     h1 {
       max-width: 600px;
       margin: 14px 0 18px;
-      font-size: clamp(2.6rem, 4.8vw, 4.25rem);
-      font-weight: 600;
-      line-height: 1.05;
-      letter-spacing: -0.045em;
+      font-size: clamp(2.1rem, 3.8vw, 3.25rem);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
     }
 
     > p {
@@ -66,7 +66,9 @@
     a {
       width: fit-content;
       color: #d5b688;
-      font-size: clamp(1.55rem, 3vw, 2.1rem);
+      font-family: 'Unbounded', sans-serif;
+      font-size: clamp(1rem, 2.4vw, 1.65rem);
+      letter-spacing: -0.02em;
       text-decoration: none;
 
       &:hover {
@@ -92,11 +94,11 @@
       left: 28px;
       z-index: 1;
       color: #f5f0e8;
-      font-family: 'Comfortaa', sans-serif;
-      font-size: 1.15rem;
-      font-weight: 300;
-      line-height: 1.4;
-      letter-spacing: 0.025em;
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.5;
+      letter-spacing: -0.02em;
     }
   }
 
@@ -200,7 +202,7 @@
       h1 {
         margin-top: 12px;
         margin-bottom: 14px;
-        font-size: clamp(2.4rem, 4vw, 3.5rem);
+        font-size: clamp(2rem, 3.2vw, 2.8rem);
       }
     }
 
@@ -253,7 +255,7 @@
       right: 22px;
       bottom: 22px;
       left: 22px;
-      font-size: 1.15rem;
+      font-size: 0.95rem;
     }
 
     &__photo-frame {
